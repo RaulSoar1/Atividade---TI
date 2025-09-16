@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Conversor de Temperatura</title>
+</head>
+<body>
+  <h1>Conversor de Temperatura</h1>
+  <button onclick="converterTemperatura()">Converter Temperatura</button>
+  <section id="resultadoTemperatura"></section>
+
+  <script>
+    function converterTemperatura() {
+      const celsius = parseFloat(prompt("Digite a temperatura em Celsius (°C):"));
+
+      if (isNaN(celsius)) {
+        alert("Por favor, insira um número válido.");
+        return;
+      }
+
+      const kelvin = celsius + 273.15;
+      const fahrenheit = (celsius * 9/5) + 32;
+
+      const resultado = `
+        <p>A temperatura de <strong>${celsius}°C</strong> corresponde a:</p>
+        <ul>
+          <li>${kelvin.toFixed(2)} K</li>
+          <li>${fahrenheit.toFixed(2)} °F</li>
+        </ul>
+      `;
+
+      document.getElementById("resultadoTemperatura").innerHTML = resultado;
+    }
+  </script>
+</body>
+</html>
